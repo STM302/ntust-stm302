@@ -24,6 +24,7 @@
       "photo": "assets/ibnu.jpg",
       "motto": "Keep learning, keep growing, and stay humble."
     },
+
     {
       "name": "LuLu",
       "group": "碩二",
@@ -47,6 +48,12 @@
       "group": "碩二",
       "photo": "assets/gary.jpg",
       "motto": ""
+    },
+        {
+      "name": "Max",
+      "group": "碩二",
+      "photo": "assets/max.jpg",
+      "motto": "Dedicated to every role I take on, I strive to do everything well."
     },
     {
       "name": "Aden",
