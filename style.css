@@ -2921,33 +2921,35 @@ body>.topbar,body>.site-header,body>footer {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+/* 站內文章（中英文共用）：標題在上、圖片在下；無圖時不保留空位。 */
 .article-intro {
   display: grid;
-  grid-template-columns: minmax(280px,42%) minmax(0,1fr);
-  gap: 42px;
-  align-items: center;
-  margin-bottom: 44px;
-}
-.article-figure {
-  margin: 0;
-  overflow: hidden;
-  border-radius: 6px;
-  background: var(--soft);
-}
-.article-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 420px;
-  object-fit: contain;
-}
-.article-intro:has(.article-figure[hidden]) {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  margin-bottom: 30px;
 }
 .article-heading {
+  order: -1;
   min-width: 0;
+  text-align: center;
+}
+.article-figure {
+  justify-self: center;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+.article-figure img {
+  margin-inline: auto;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 492px;
+  border-radius: 6px;
 }
 .article-meta {
+  justify-content: center;
   display: flex;
   flex-wrap: wrap;
   gap: 12px 18px;
@@ -2961,8 +2963,10 @@ body>.topbar,body>.site-header,body>footer {
 .article-heading h1 {
   margin: 0;
   color: var(--deep);
-  font-size: clamp(30px,4vw,46px);
-  line-height: 1.35;
+  font-size: clamp(30px, 4vw, 40px);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 .article-body {
   max-width: 860px;
@@ -3113,15 +3117,23 @@ body>.topbar,body>.site-header,body>footer {
     margin-bottom: 20px;
   }
   .article-intro {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    margin-bottom: 30px;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .article-heading {
+    text-align: left;
+  }
+  .article-meta {
+    justify-content: flex-start;
+    margin-bottom: 12px;
   }
   .article-figure img {
     max-height: none;
   }
   .article-heading h1 {
-    font-size: 30px;
+    font-size: 26px;
+    line-height: 1.3;
+    text-wrap: pretty;
   }
   .article-body h2 {
     margin-top: 34px;
@@ -3129,8 +3141,8 @@ body>.topbar,body>.site-header,body>footer {
   }
   .article-body p,
   .article-body li {
-    font-size: 17px;
-    line-height: 1.9;
+    font-size: 16px;
+    line-height: 1.75;
   }
 }
 
